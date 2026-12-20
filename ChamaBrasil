@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=e83ea24b-e1fc-4e1d-a210-656cb6dca957
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Chama — App de namoro brasileiro | Onde a chama acende</title>
+  <meta name="description" content="Chama (chamabr): app de namoro brasileiro para conhecer pessoas perto de você em todo o Brasil. Deslize, dê match e converse grátis. Só para maiores de 18 anos.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://chamabr.netlify.app/">
+  <meta name="theme-color" content="#e91e63">
+  <!-- Google Search Console: ao cadastrar o site, cole aqui a meta tag de
+       verificação que o Google mostrar (google-site-verification), ou use o
+       arquivo HTML de verificação na pasta do site. Veja o README.md. -->
+
+  <!-- Compartilhamento (WhatsApp, Instagram, Facebook etc.) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Chama">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Chama — App de namoro brasileiro | Onde a chama acende">
+  <meta property="og:description" content="Conheça pessoas perto de você em todo o Brasil. Deslize, dê match e converse grátis. Só para maiores de 18 anos.">
+  <meta property="og:url" content="https://chamabr.netlify.app/">
+  <meta property="og:image" content="https://chamabr.netlify.app/icone.png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta property="og:image:alt" content="Ícone do Chama: letra C com coração e chama em degradê coral, rosa e magenta">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Chama — App de namoro brasileiro | Onde a chama acende">
+  <meta name="twitter:description" content="Conheça pessoas perto de você em todo o Brasil. Deslize, dê match e converse grátis. Só para maiores de 18 anos.">
+  <meta name="twitter:image" content="https://chamabr.netlify.app/icone.png">
+
+  <!-- Dados estruturados para o Google entender o que é o site -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Chama",
+    "alternateName": "chamabr",
+    "url": "https://chamabr.netlify.app/",
+    "description": "App de namoro brasileiro para conhecer pessoas perto de você em todo o Brasil. Deslize, dê match e converse. Só para maiores de 18 anos.",
+    "slogan": "Onde a chama acende.",
+    "applicationCategory": "SocialNetworkingApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "pt-BR",
+    "image": "https://chamabr.netlify.app/icone.png",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "BRL"
+    }
+  }
+  </script>
+
+  <link rel="icon" type="image/png" href="icone.png">
+  <link rel="apple-touch-icon" href="icone.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <header id="topbar" class="hidden">
+      <div class="brand">
+        <img src="icone.png" alt="" class="brand-icon">
+        <span class="brand-name">Chama</span>
+      </div>
+      <nav id="topnav" class="hidden" aria-label="Navegação principal">
+        <button data-nav="deck" class="topnav-btn active" type="button">🔥 Descobrir</button>
+        <button data-nav="search" class="topnav-btn" type="button">🔍 Buscar</button>
+        <button data-nav="matches" class="topnav-btn" type="button">💬 Matches<span class="matches-badge topnav-badge hidden"></span></button>
+        <button data-nav="plans" class="topnav-btn" type="button">👑 Planos</button>
+        <button data-nav="me" class="topnav-btn" type="button">👤 Perfil</button>
+        <button data-nav="admin" class="topnav-btn nav-admin-btn hidden" type="button">🛡 Moderação</button>
+      </nav>
+      <button id="btn-plans-top" class="icon-btn" title="Planos" aria-label="Planos">👑</button>
+    </header>
+
+    <div id="banner" class="banner hidden" role="alert"></div>
+
+    <main id="main">
+      <section id="view-loading" class="view center">
+        <img src="icone.png" alt="Chama" class="logo-big pulse">
+        <p class="muted">Acendendo a chama…</p>
+      </section>
+
+      <section id="view-auth" class="view hidden">
+        <div class="auth-hero">
+          <img src="icone.png" alt="Chama" class="logo-big">
+          <h1 class="brand-title">Chama</h1>
+          <p class="slogan">Onde a chama acende.</p>
+          <p class="muted">Conheça pessoas perto de você em todo o Brasil.</p>
+          <ul class="auth-points">
+            <li>🔥 Deslize, dê match e converse — hoje está tudo liberado e grátis</li>
+            <li>⭐ Super like pra mostrar que gostou de verdade</li>
+            <li>🛡 Só para maiores de 18 anos, com denúncia e bloqueio gratuitos</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="tabs" role="tablist">
+            <button id="tab-login" class="tab active" type="button">Entrar</button>
+            <button id="tab-signup" class="tab" type="button">Criar conta</button>
+          </div>
+
+          <form id="form-auth" novalidate aria-describedby="auth-status auth-error auth-ok">
+            <label>E-mail
+              <input id="auth-email" type="email" autocomplete="email" required placeholder="seu@email.com">
+            </label>
+            <label>Senha
+              <input id="auth-password" type="password" autocomplete="current-password" required minlength="6" placeholder="Mínimo de 6 caracteres">
+            </label>
+            <label id="auth-age-wrap" class="check hidden">
+              <input id="auth-age" type="checkbox">
+              <span>Confirmo que tenho 18 anos ou mais.</span>
+            </label>
+            <p id="auth-status" class="auth-status hidden" role="status" aria-live="polite"></p>
+            <p id="auth-error" class="error hidden" role="alert" aria-live="assertive"></p>
+            <p id="auth-ok" class="ok hidden" role="status" aria-live="polite"></p>
+            <button id="auth-submit" class="btn-primary" type="submit">Entrar</button>
+          </form>
+
+          <button id="btn-resend" class="link-btn" type="button">Reenviar e-mail de confirmação</button>
+          <button id="btn-reset" class="link-btn" type="button">Esqueci minha senha</button>
+          <button id="btn-see-plans" class="link-btn" type="button">Ver os planos</button>
+          <p class="fineprint">Só para maiores de 18 anos. Ao criar sua conta, você concorda com os
+            <button class="inline-link" type="button" data-info="termos">Termos de Uso</button> e a
+            <button class="inline-link" type="button" data-info="privacidade">Política de Privacidade</button> do Chama.
+            Leia também as <button class="inline-link" type="button" data-info="regras">Regras da Comunidade</button>.</p>
+        </div>
+      </section>
+
+      <section id="view-banned" class="view hidden center">
+        <h2>Conta suspensa</h2>
+        <p id="banned-reason" class="muted">Sua conta foi suspensa pela moderação do Chama.</p>
+        <button id="btn-banned-logout" class="btn-primary" type="button">Sair</button>
+      </section>
+
+      <section id="view-profile-form" class="view hidden">
+        <h2 id="profile-form-title">Monte seu perfil</h2>
+        <p class="muted">É assim que as pessoas vão te ver no baralho.</p>
+
+        <div class="photo-row">
+          <div id="photo-preview" class="photo-preview">Sem foto</div>
+          <div>
+            <label class="btn-secondary file-label">
+              Escolher foto
+              <input id="pf-photo" type="file" accept="image/*" hidden>
+            </label>
+            <p class="fineprint">A foto é reduzida automaticamente antes de enviar, pra caber no plano gratuito.</p>
+          </div>
+        </div>
+
+        <form id="form-profile" novalidate>
+          <label>Seu nome
+            <input id="pf-name" type="text" maxlength="40" required placeholder="Como quer ser chamado(a)">
+          </label>
+          <label>Data de nascimento
+            <input id="pf-birth" type="date" required>
+          </label>
+          <p class="fineprint">Só a sua idade aparece no perfil. A data fica privada.</p>
+          <label>Você é
+            <select id="pf-gender" required>
+              <option value="">Selecione…</option>
+              <option value="mulher">Mulher</option>
+              <option value="homem">Homem</option>
+              <option value="outro">Outro</option>
+            </select>
+          </label>
+          <fieldset>
+            <legend>Quer conhecer</legend>
+            <label class="check"><input type="checkbox" class="pf-looking" value="mulher"> Mulheres</label>
+            <label class="check"><input type="checkbox" class="pf-looking" value="homem"> Homens</label>
+            <label class="check"><input type="checkbox" class="pf-looking" value="outro"> Outras pessoas</label>
+          </fieldset>
+          <label>Cidade
+            <input id="pf-city" type="text" maxlength="60" placeholder="Sua cidade">
+          </label>
+          <label>Bio
+            <textarea id="pf-bio" maxlength="500" rows="3" placeholder="Conta um pouco de você…"></textarea>
+          </label>
+          <label>Interesses (separados por vírgula)
+            <input id="pf-interests" type="text" maxlength="200" placeholder="música, futebol, cinema">
+          </label>
+          <p id="pf-error" class="error hidden"></p>
+          <button id="pf-submit" class="btn-primary" type="submit">Salvar perfil</button>
+          <button id="pf-cancel" class="link-btn hidden" type="button">Voltar sem salvar</button>
+        </form>
+      </section>
+
+      <section id="view-deck" class="view hidden">
+        <div class="deck-head">
+          <h2>Descobrir</h2>
+          <div class="deck-head-actions">
+            <button id="btn-deck-search" class="btn-secondary small" type="button">🔍 Buscar</button>
+            <button id="btn-filters" class="btn-secondary small" type="button">Filtros</button>
+          </div>
+        </div>
+
+        <div id="deck-area">
+          <div id="deck-card" class="deck-card hidden"></div>
+          <div id="deck-empty" class="empty hidden">
+            <img src="icone.png" alt="" class="logo-med">
+            <h3>Por enquanto, ninguém novo por aqui</h3>
+            <p class="muted">O Chama está começando agora, pra todo o Brasil. Chama os amigos pra entrar — quanto mais gente, mais match. Volte daqui a pouco pra ver quem chegou.</p>
+            <button id="btn-deck-reload" class="btn-secondary" type="button">Procurar de novo</button>
+          </div>
+          <div id="deck-loading" class="empty">
+            <p class="muted">Procurando pessoas perto de você…</p>
+          </div>
+        </div>
+
+        <div class="deck-side">
+          <div id="deck-actions" class="deck-actions hidden">
+            <button id="btn-undo" class="round-btn" title="Desfazer" aria-label="Desfazer">↩</button>
+            <button id="btn-pass" class="round-btn big pass" title="Passar" aria-label="Passar">✕</button>
+            <button id="btn-super" class="round-btn super" title="Super like" aria-label="Super like">★</button>
+            <button id="btn-like" class="round-btn big like" title="Curtir" aria-label="Curtir">♥</button>
+          </div>
+          <p class="deck-hint muted">Arraste o cartão para o lado ou use os botões: ✕ passa, ★ é super like e ♥ curte. Se a curtida for dos dois lados, dá match e a conversa começa.</p>
+        </div>
+      </section>
+
+      <section id="view-search" class="view hidden">
+        <div id="search-main">
+          <h2>Buscar pessoas</h2>
+          <p class="muted">Procure alguém pelo nome — pode digitar só um pedaço, com ou sem acento.</p>
+
+          <form id="form-search" class="search-form" role="search">
+            <input id="search-input" type="search" maxlength="60" placeholder="Nome da pessoa…" autocomplete="off" enterkeyhint="search" aria-label="Buscar pelo nome">
+            <button class="btn-primary search-submit" type="submit">Buscar</button>
+          </form>
+          <p id="search-hint" class="fineprint">Digite pelo menos 2 letras do nome.</p>
+
+          <div id="search-results"></div>
+          <div id="search-loading" class="empty hidden">
+            <p class="muted">Procurando…</p>
+          </div>
+          <div id="search-empty" class="empty hidden">
+            <img src="icone.png" alt="" class="logo-med">
+            <h3>Nenhum perfil com esse nome por aqui ainda</h3>
+            <p class="muted">Confira a grafia ou tente só o primeiro nome. Se a pessoa ainda não entrou no Chama, chama ela pra cá 🔥</p>
+          </div>
+        </div>
+
+        <div id="search-detail" class="hidden">
+          <button id="btn-search-back" class="btn-secondary small" type="button">← Voltar pra busca</button>
+          <div id="search-card" class="deck-card"></div>
+          <div class="deck-actions">
+            <button id="btn-search-pass" class="round-btn big pass" title="Passar" aria-label="Passar">✕</button>
+            <button id="btn-search-super" class="round-btn super" title="Super like" aria-label="Super like">★</button>
+            <button id="btn-search-like" class="round-btn big like" title="Curtir" aria-label="Curtir">♥</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-matches" class="view hidden">
+        <h2>Matches</h2>
+        <div id="matches-list"></div>
+        <div id="matches-empty" class="empty hidden">
+          <h3>Nenhum match ainda</h3>
+          <p class="muted">Quando você e outra pessoa se curtirem, o match aparece aqui pra vocês conversarem.</p>
+        </div>
+      </section>
+
+      <section id="view-chat" class="view hidden">
+        <div class="chat-head">
+          <button id="btn-chat-back" class="icon-btn" aria-label="Voltar">←</button>
+          <img id="chat-photo" class="avatar" alt="">
+          <div class="chat-title">
+            <strong id="chat-name"></strong>
+            <span id="chat-city" class="muted small"></span>
+          </div>
+          <button id="btn-chat-menu" class="icon-btn" aria-label="Opções">⋯</button>
+        </div>
+        <div id="chat-messages" class="chat-messages"></div>
+        <form id="form-chat" class="chat-form">
+          <input id="chat-input" type="text" maxlength="2000" placeholder="Escreva uma mensagem…" autocomplete="off">
+          <button class="btn-primary send" type="submit" aria-label="Enviar">➤</button>
+        </form>
+      </section>
+
+      <section id="view-plans" class="view hidden">
+        <h2>Planos do Chama</h2>
+        <p class="ok-box">🎉 Hoje está <strong>tudo liberado e grátis</strong>. Os planos pagos chegam em breve — e bem mais baratos que os dos grandes apps.</p>
+
+        <div class="plan card">
+          <div class="plan-head"><h3>Grátis</h3><span class="badge active-badge">Ativo agora</span></div>
+          <p class="price">R$ 0</p>
+          <ul>
+            <li>Cadastro e perfil com foto</li>
+            <li>Deslizar, curtir e super like</li>
+            <li>Match e conversa ilimitada</li>
+            <li>Filtros básicos</li>
+            <li>Denunciar e bloquear</li>
+          </ul>
+        </div>
+
+        <div class="plan card">
+          <div class="plan-head"><h3>Chama Plus</h3><span class="badge soon">Em breve</span></div>
+          <p class="price">R$ 9,90<span class="muted">/mês</span></p>
+          <ul>
+            <li>Curtidas ilimitadas</li>
+            <li>Desfazer ilimitado</li>
+            <li>5 super likes por semana</li>
+          </ul>
+          <button class="btn-secondary plan-interest" data-plan="plus" type="button">Quero ser avisado no lançamento</button>
+        </div>
+
+        <div class="plan card highlight">
+          <div class="plan-head"><h3>Chama Premium</h3><span class="badge soon">Em breve</span></div>
+          <p class="price">R$ 19,90<span class="muted">/mês</span></p>
+          <ul>
+            <li>Tudo do Plus</li>
+            <li>Ver quem te curtiu</li>
+            <li>1 destaque por mês</li>
+            <li>Filtros avançados</li>
+            <li>Modo invisível</li>
+          </ul>
+          <button class="btn-secondary plan-interest" data-plan="premium" type="button">Quero ser avisado no lançamento</button>
+        </div>
+
+        <div class="plan card">
+          <div class="plan-head"><h3>Destaque avulso</h3><span class="badge soon">Em breve</span></div>
+          <p class="price">R$ 4,90</p>
+          <ul>
+            <li>Seu perfil em primeiro lugar no baralho por 30 minutos</li>
+          </ul>
+          <button class="btn-secondary plan-interest" data-plan="destaque" type="button">Quero ser avisado no lançamento</button>
+        </div>
+      </section>
+
+      <section id="view-me" class="view hidden">
+        <h2>Meu perfil</h2>
+        <div id="me-card" class="card"></div>
+        <button id="btn-edit-profile" class="btn-secondary block" type="button">Editar perfil</button>
+        <button id="btn-my-plans" class="btn-secondary block" type="button">Planos</button>
+        <button id="btn-logout" class="btn-secondary block" type="button">Sair</button>
+        <button id="btn-delete-account" class="btn-danger block" type="button">Excluir minha conta</button>
+        <p class="fineprint">Excluir a conta apaga seu perfil, fotos, curtidas, matches e mensagens. Não tem volta.</p>
+      </section>
+
+      <section id="view-admin" class="view hidden">
+        <h2>Moderação</h2>
+        <p class="muted">Denúncias pendentes e ações sobre perfis. Só a conta administradora vê esta tela.</p>
+        <div id="admin-reports"></div>
+        <div id="admin-empty" class="empty hidden">
+          <h3>Nenhuma denúncia pendente</h3>
+          <p class="muted">Quando alguém denunciar um perfil, aparece aqui.</p>
+        </div>
+        <button id="btn-admin-reload" class="btn-secondary" type="button">Atualizar</button>
+      </section>
+      <section id="view-info" class="view hidden">
+        <button id="btn-info-back" class="btn-secondary small info-back" type="button">← Voltar</button>
+
+        <article class="info-page card hidden" data-info-page="sobre">
+          <h2>Sobre o Chama</h2>
+          <p class="info-lead">Onde a chama acende. 🔥</p>
+          <p>O Chama é um aplicativo de namoro brasileiro, feito para conhecer pessoas em todo o Brasil. Você monta seu perfil, desliza pelo baralho, curte quem chamar sua atenção e, quando a curtida é dos dois lados, dá match e a conversa começa aqui dentro.</p>
+          <p>Hoje está tudo liberado e grátis: cadastro, perfil com foto, curtidas, super like, match, conversa, filtros, busca por nome e as ferramentas de denúncia e bloqueio. Os planos pagos chegam em breve, sempre opcionais — ninguém é cobrado sem aceitar a compra.</p>
+          <p>O Chama é só para maiores de 18 anos e tem moderação ativa: denúncia e bloqueio são gratuitos em qualquer plano, hoje e sempre.</p>
+          <p>Quer saber mais? Veja os <button class="inline-link" type="button" data-info="planos">planos</button>, as <button class="inline-link" type="button" data-info="regras">Regras da Comunidade</button> e as <button class="inline-link" type="button" data-info="seguranca">Dicas de Segurança</button>.</p>
+        </article>
+
+        <article class="info-page card hidden" data-info-page="termos">
+          <h2>Termos de Uso</h2>
+          <p class="fineprint">Última atualização: [DATA DA PUBLICAÇÃO]</p>
+          <p>Bem-vindo ao Chama. Ao criar uma conta ou usar o aplicativo, você aceita estes Termos de Uso e a nossa <button class="inline-link" type="button" data-info="privacidade">Política de Privacidade</button>. Se não concordar, não use o Chama.</p>
+          <p><strong>Responsável pelo aplicativo:</strong> [NOME COMPLETO OU RAZÃO SOCIAL DO RESPONSÁVEL]<br>
+          <strong>Contato:</strong> [E-MAIL DE CONTATO]</p>
+
+          <h3>1. Somente maiores de 18 anos</h3>
+          <p>O Chama é destinado exclusivamente a pessoas com 18 anos ou mais. Ao se cadastrar, você declara ter 18 anos completos. Conta de menor de idade, quando identificada, será excluída. Você é responsável pelas atividades da sua conta: mantenha sua senha em sigilo e avise a gente se suspeitar de uso não autorizado.</p>
+
+          <h3>2. Sua conta e seu perfil</h3>
+          <p>As informações do cadastro e do perfil devem ser verdadeiras e suas: nome ou apelido que você usa, idade real, cidade e fotos suas e recentes. É proibido criar perfil falso, usar foto de outra pessoa ou criar conta em nome de terceiros. Cada pessoa pode ter uma conta; contas duplicadas criadas para burlar banimento serão excluídas. Você pode editar seu perfil e excluir sua conta a qualquer momento.</p>
+
+          <h3>3. Conduta proibida</h3>
+          <p>Não é permitido: assediar, ameaçar ou ofender outras pessoas; enviar conteúdo sexual não solicitado; publicar conteúdo ilegal, violento ou discriminatório; fazer spam ou propaganda; aplicar golpes, como pedir dinheiro, dados bancários ou códigos de verificação; compartilhar dados pessoais de terceiros sem autorização; usar robôs ou automação; tentar invadir ou prejudicar o aplicativo; ou usar o Chama para qualquer atividade ilegal. O resumo prático está nas <button class="inline-link" type="button" data-info="regras">Regras da Comunidade</button>.</p>
+
+          <h3>4. Conteúdo que você publica</h3>
+          <p>Você é responsável pelas fotos, textos e mensagens que publica. Ao publicar no Chama, você nos autoriza a exibir esse conteúdo dentro do aplicativo para os outros usuários, apenas para o funcionamento do serviço (mostrar seu perfil, formar matches e conversas). Essa autorização termina quando você apaga o conteúdo ou exclui sua conta, ressalvadas cópias técnicas temporárias e registros exigidos por lei. Podemos remover, sem aviso prévio, conteúdo que viole estes Termos ou a lei.</p>
+
+          <h3>5. Moderação, suspensão e banimento</h3>
+          <p>O Chama tem moderação ativa e as denúncias são analisadas. Quem violar estes Termos pode receber advertência, ter o perfil removido do baralho, ser suspenso ou banido definitivamente. Conta banida não pode ser recriada. Se você acredita que foi banido por engano, pode recorrer pelo e-mail [E-MAIL DE CONTATO].</p>
+
+          <h3>6. Segurança nos encontros</h3>
+          <p>O Chama aproxima pessoas, mas não garante a identidade, as intenções ou a conduta de nenhum usuário. Converse pelo chat antes de passar telefone ou redes sociais, marque o primeiro encontro em lugar público e movimentado, avise alguém de confiança e nunca envie dinheiro para quem você conheceu aqui. Veja as <button class="inline-link" type="button" data-info="seguranca">Dicas de Segurança</button>. Em emergência ou crime, procure a polícia pelo 190.</p>
+
+          <h3>7. Planos e pagamentos (em breve)</h3>
+          <p>Hoje o Chama é gratuito, com tudo liberado. No futuro poderão existir planos pagos opcionais (Chama Plus e Chama Premium) e itens avulsos (Destaque), com preços e recursos informados na tela de planos antes de qualquer compra. Ninguém será cobrado sem aceitar a compra, e recursos gratuitos de hoje só mudam com aviso prévio dentro do aplicativo.</p>
+
+          <h3>8. Limitação de responsabilidade</h3>
+          <p>Trabalhamos para manter o Chama funcionando e seguro, mas não garantimos funcionamento ininterrupto ou livre de erros. Não somos responsáveis por encontros, conversas ou acordos entre usuários, dentro ou fora do aplicativo, ressalvadas as hipóteses previstas em lei. Nada nestes Termos limita os direitos que a lei brasileira garante a você como consumidor.</p>
+
+          <h3>9. Encerramento e mudanças</h3>
+          <p>Você pode encerrar sua conta a qualquer momento nas configurações do perfil. Podemos suspender ou encerrar contas que violem estes Termos. Se o serviço for descontinuado, avisaremos com antecedência razoável. Estes Termos podem ser atualizados quando o aplicativo mudar; mudanças importantes serão avisadas dentro do aplicativo ou por e-mail, e continuar usando o Chama depois da mudança significa aceitar os novos Termos.</p>
+
+          <h3>10. Lei aplicável e contato</h3>
+          <p>Estes Termos são regidos pelas leis do Brasil. Dúvidas, denúncias e recursos: [E-MAIL DE CONTATO] — responsável: [NOME COMPLETO OU RAZÃO SOCIAL DO RESPONSÁVEL].</p>
+        </article>
+
+        <article class="info-page card hidden" data-info-page="privacidade">
+          <h2>Política de Privacidade</h2>
+          <p class="fineprint">Última atualização: [DATA DA PUBLICAÇÃO]</p>
+          <p>Esta política explica, em linguagem simples, quais dados o Chama coleta, por que coleta, com quem compartilha e quais são os seus direitos, de acordo com a Lei Geral de Proteção de Dados (LGPD — Lei nº 13.709/2018). Ao criar uma conta e usar o Chama, você concorda com esta política.</p>
+          <p><strong>Responsável pelo tratamento dos dados (controlador):</strong> [NOME COMPLETO OU RAZÃO SOCIAL DO RESPONSÁVEL]<br>
+          <strong>Contato para assuntos de privacidade:</strong> [E-MAIL DE CONTATO]</p>
+
+          <h3>1. Quem pode usar</h3>
+          <p>O Chama é somente para pessoas com 18 anos ou mais. Não coletamos intencionalmente dados de menores de idade; se identificarmos uma conta de menor de 18 anos, ela será excluída. Se você souber de um menor usando o aplicativo, avise pelo e-mail [E-MAIL DE CONTATO].</p>
+
+          <h3>2. Dados que coletamos</h3>
+          <p><strong>Dados que você fornece:</strong> e-mail e senha do cadastro (a senha é guardada de forma criptografada, nunca em texto aberto); nome ou apelido, data de nascimento, cidade, bio, interesses e o que você procura; as fotos do seu perfil; as mensagens que você troca com seus matches; e denúncias e bloqueios que você fizer.</p>
+          <p><strong>Dados de uso e técnicos:</strong> curtidas, passes, super likes, matches e filtros escolhidos; registros de acesso e dados técnicos necessários para segurança e funcionamento. A cidade que aparece no perfil é a que você informa — não mostramos sua localização exata para outros usuários.</p>
+          <p><strong>Dados que não coletamos:</strong> não pedimos CPF, RG ou documento no cadastro comum; não acessamos seus contatos nem suas fotos fora do aplicativo; e não coletamos dados de pagamento enquanto os planos pagos não estiverem ativos. Quando estiverem, o pagamento será processado por um processador de pagamento e não guardaremos os dados do seu cartão.</p>
+
+          <h3>3. Para que usamos seus dados</h3>
+          <p>Usamos seus dados somente para: criar e manter sua conta e perfil; mostrar seu perfil para outras pessoas e mostrar perfis para você, conforme seus filtros; formar matches e permitir a conversa; garantir a segurança, analisando denúncias e prevenindo fraude e abuso; melhorar o aplicativo e corrigir erros; cumprir obrigações legais; e enviar avisos importantes sobre sua conta. As bases legais da LGPD são, conforme o caso, execução do contrato, consentimento, legítimo interesse e cumprimento de obrigação legal.</p>
+
+          <h3>4. O que outras pessoas veem</h3>
+          <p>Outros usuários veem apenas o seu perfil público: nome ou apelido, idade, cidade, fotos, bio e interesses. Eles não veem seu e-mail, sua senha, sua data de nascimento nem suas conversas com outras pessoas. Pense bem antes de compartilhar telefone, endereço ou redes sociais no perfil ou no chat: depois de compartilhado, não controlamos o uso que a outra pessoa faz dessa informação.</p>
+
+          <h3>5. Compartilhamento</h3>
+          <p><strong>Não vendemos seus dados pessoais. Nunca.</strong> Compartilhamos dados apenas com prestadores de serviço que ajudam a operar o Chama (hospedagem e banco de dados), sempre com obrigação de sigilo e só na medida necessária; com autoridades, quando houver ordem judicial ou obrigação legal; e para investigar violações dos Termos, fraude ou risco à segurança. Os servidores podem estar fora do Brasil, com o mesmo nível de proteção previsto nesta política e na LGPD.</p>
+
+          <h3>6. Seus direitos (LGPD)</h3>
+          <p>Você pode, a qualquer momento e gratuitamente: acessar os dados que temos sobre você; corrigir dados incompletos ou desatualizados (a maior parte pode ser editada no seu perfil); excluir sua conta e seus dados pelo próprio aplicativo; revogar consentimentos; pedir informações sobre compartilhamentos; e reclamar à Autoridade Nacional de Proteção de Dados (ANPD). Para exercer esses direitos, use as opções dentro do aplicativo ou escreva para [E-MAIL DE CONTATO].</p>
+
+          <h3>7. Exclusão de conta e retenção</h3>
+          <p>Ao excluir sua conta, seu perfil sai do baralho, matches e conversas são encerrados e seus dados pessoais são apagados ou anonimizados. Alguns registros podem ser mantidos pelo prazo exigido por lei ou para segurança — por exemplo, o registro de banimento, para impedir que uma pessoa banida volte com outra conta — de forma restrita e apagados ao fim do prazo.</p>
+
+          <h3>8. Segurança e moderação</h3>
+          <p>Adotamos medidas para proteger seus dados: senhas com criptografia, acesso restrito, moderação ativa e monitoramento de abusos. Nenhum sistema é 100% seguro: use uma senha forte, não reutilize a senha de outros serviços e nunca compartilhe sua senha — nem com quem disser ser da equipe do Chama. As mensagens do chat são privadas entre você e seu match; a moderação só acessa conversas quando há denúncia ou suspeita fundamentada de violação dos Termos.</p>
+
+          <h3>9. Cookies e armazenamento no navegador</h3>
+          <p>O Chama <strong>não usa cookies de rastreamento nem de publicidade</strong>. Usamos apenas o armazenamento essencial do navegador para manter você conectado à sua conta. Não vendemos publicidade sobre você.</p>
+
+          <h3>10. Mudanças e contato</h3>
+          <p>Podemos atualizar esta política quando o aplicativo mudar, por exemplo no lançamento dos planos pagos. Mudanças importantes serão avisadas dentro do aplicativo ou por e-mail antes de valerem. Dúvidas ou pedidos sobre seus dados: [E-MAIL DE CONTATO] — responsável: [NOME COMPLETO OU RAZÃO SOCIAL DO RESPONSÁVEL].</p>
+        </article>
+
+        <article class="info-page card hidden" data-info-page="regras">
+          <h2>Regras da Comunidade</h2>
+          <p class="info-lead">O Chama funciona quando todo mundo se respeita. Estas são as regras práticas do dia a dia — quem quebra, sai.</p>
+          <h3>✅ Pode e deve</h3>
+          <ul class="info-list">
+            <li>Ter 18 anos ou mais e usar suas informações verdadeiras: seu nome ou apelido, sua idade real e fotos suas e recentes.</li>
+            <li>Manter uma conta por pessoa.</li>
+            <li>Conversar com respeito, aceitar um “não” e encerrar a conversa quando não houver interesse.</li>
+            <li>Denunciar e bloquear quem desrespeitar você — é grátis, sigiloso e ajuda a proteger todo mundo.</li>
+          </ul>
+          <h3>🚫 Não pode</h3>
+          <ul class="info-list">
+            <li><strong>Menor de idade:</strong> nada de conta de quem tem menos de 18 anos.</li>
+            <li><strong>Perfil falso:</strong> foto de outra pessoa, idade inventada ou fingir ser alguém.</li>
+            <li><strong>Nudez no perfil público:</strong> foto de perfil é pra mostrar quem você é, não o corpo nu. Conteúdo sexual não solicitado no chat também é proibido.</li>
+            <li><strong>Assédio e ofensa:</strong> xingamento, ameaça, perseguição, discriminação ou insistência depois do “não”.</li>
+            <li><strong>Golpe:</strong> pedir dinheiro, Pix, dados bancários, códigos de verificação ou qualquer vantagem financeira. Quem pede dinheiro aqui não está procurando namoro.</li>
+            <li><strong>Spam e propaganda:</strong> divulgar produtos, serviços, links comerciais ou tentar levar as pessoas pra fora do aplicativo com fins comerciais.</li>
+            <li><strong>Dados de terceiros:</strong> publicar telefone, endereço ou foto de outra pessoa sem autorização.</li>
+            <li><strong>Robôs e automação:</strong> scripts para curtir, mandar mensagem ou coletar dados de usuários.</li>
+          </ul>
+          <h3>O que acontece com quem quebra</h3>
+          <p>Conforme a gravidade: advertência, perfil fora do baralho, suspensão ou banimento definitivo. Conta banida não pode ser recriada com outro e-mail. A moderação analisa as denúncias e pode remover conteúdo que viole estas regras ou a lei, sem aviso prévio.</p>
+          <p>Viu algo errado? Use o botão de denúncia no perfil ou na conversa e bloqueie a pessoa. Em caso de crime ou emergência, procure a polícia pelo 190.</p>
+        </article>
+
+        <article class="info-page card hidden" data-info-page="seguranca">
+          <h2>Dicas de Segurança</h2>
+          <p class="info-lead">Conhecer gente nova é bom — com cuidado, fica melhor ainda.</p>
+          <h3>Antes de encontrar</h3>
+          <ul class="info-list">
+            <li>Converse pelo chat do Chama antes de passar telefone, WhatsApp ou redes sociais.</li>
+            <li>Desconfie de perfil com uma foto só, história perfeita demais ou pressa pra sair do aplicativo.</li>
+            <li>Faça uma chamada de vídeo antes do primeiro encontro, se der.</li>
+          </ul>
+          <h3>⚠️ Golpe do Pix e golpe do romance</h3>
+          <p>É o golpe mais comum em aplicativo de namoro: a pessoa cria intimidade rápido, declara amor em poucos dias e depois pede dinheiro — uma emergência, um investimento, uma taxa pra “liberar” algo, um Pix urgente. <strong>Nunca envie dinheiro, Pix, gift card ou dados bancários para alguém que você conheceu no Chama</strong>, por mais convincente que a história seja. Também nunca passe código de verificação que chegar no seu celular ou e-mail. Pediu dinheiro? Bloqueie, denuncie e encerre o contato.</p>
+          <h3>No primeiro encontro</h3>
+          <ul class="info-list">
+            <li>Marque em <strong>local público e movimentado</strong>, de preferência durante o dia.</li>
+            <li>Avise um amigo ou familiar onde você vai, com quem e que horas pretende voltar.</li>
+            <li>Vá e volte por conta própria; não aceite carona de quem você acabou de conhecer.</li>
+            <li>Cuide da sua bebida e dos seus pertences. Se algo parecer errado, vá embora — você não deve nada a ninguém.</li>
+          </ul>
+          <h3>Proteja suas informações</h3>
+          <ul class="info-list">
+            <li>Não compartilhe endereço de casa ou do trabalho, documentos, dados bancários nem senhas.</li>
+            <li>Use uma senha forte e diferente da de outros serviços. A equipe do Chama nunca pede sua senha.</li>
+            <li>Lembre que o que você manda no chat pode ser printado. Só compartilhe o que você aceitaria ver fora da conversa.</li>
+          </ul>
+          <h3>Como denunciar e bloquear</h3>
+          <p>No perfil da pessoa ou dentro da conversa, toque no menu de opções e escolha denunciar, informando o motivo. Você também pode bloquear: a pessoa some do seu baralho e não consegue mais falar com você. Denúncia e bloqueio são gratuitos e sigilosos — a pessoa denunciada não sabe quem denunciou.</p>
+          <p>Em situação de emergência ou crime, ligue 190. Se você sofreu um golpe, registre boletim de ocorrência e avise seu banco o quanto antes.</p>
+        </article>
+
+        <article class="info-page card hidden" data-info-page="ajuda">
+          <h2>Ajuda / Perguntas Frequentes</h2>
+          <h3>Como funciona o match?</h3>
+          <p>Você desliza pelo baralho e curte quem chamar sua atenção. Se a outra pessoa também curtir você, dá match — e aí a conversa fica liberada para os dois na aba Matches. Sem match, ninguém consegue mandar mensagem.</p>
+          <h3>O que é o super like?</h3>
+          <p>É um jeito de dizer “gostei muito de você”, mais forte que a curtida comum: a pessoa fica sabendo na hora que você deu super like nela, mesmo antes do match. Se ela curtir de volta, dá match do mesmo jeito e o chat abre.</p>
+          <h3>Como procuro alguém pelo nome?</h3>
+          <p>Na aba Buscar, digite pelo menos duas letras do nome — pode ser só um pedaço, com ou sem acento. A busca ignora os filtros do baralho, mas continua respeitando bloqueios.</p>
+          <h3>Não recebi o e-mail de confirmação. E agora?</h3>
+          <p>Confira a caixa de spam ou promoções. Se não achar, volte à tela de entrada, digite seu e-mail e toque em “Reenviar e-mail de confirmação”. A confirmação protege sua conta e ajuda a manter perfis falsos longe.</p>
+          <h3>Esqueci minha senha</h3>
+          <p>Na tela de entrada, digite seu e-mail e toque em “Esqueci minha senha”. Enviamos um link para você criar uma nova.</p>
+          <h3>Como denuncio ou bloqueio alguém?</h3>
+          <p>No perfil da pessoa ou dentro da conversa, abra o menu de opções e escolha denunciar ou bloquear. É grátis e sigiloso. Veja também as <button class="inline-link" type="button" data-info="seguranca">Dicas de Segurança</button>.</p>
+          <h3>Como excluo minha conta?</h3>
+          <p>Na aba Perfil, toque em “Excluir minha conta” e confirme. Isso apaga seu perfil, fotos, curtidas, matches e mensagens, sem volta.</p>
+          <h3>O Chama é grátis?</h3>
+          <p>Hoje está tudo liberado e grátis. Os planos pagos (Plus, Premium e Destaque) chegam em breve e serão opcionais — veja a tela de <button class="inline-link" type="button" data-info="planos">planos</button>. Denunciar e bloquear serão gratuitos em qualquer plano.</p>
+          <h3>Não achei minha resposta</h3>
+          <p>Fale com a gente pela página de <button class="inline-link" type="button" data-info="contato">contato</button>.</p>
+        </article>
+
+        <article class="info-page card hidden" data-info-page="contato">
+          <h2>Contato</h2>
+          <p class="info-lead">Dúvida, problema com a conta, denúncia de privacidade ou recurso de banimento: fala com a gente.</p>
+          <p><strong>E-mail:</strong> [E-MAIL DE CONTATO]</p>
+          <p><strong>Responsável:</strong> [NOME COMPLETO OU RAZÃO SOCIAL DO RESPONSÁVEL]</p>
+          <p>Para denunciar um perfil, o caminho mais rápido é o botão de denúncia dentro do próprio aplicativo — a moderação vê na hora, com o perfil anexado. Use o e-mail para os demais assuntos.</p>
+          <p class="fineprint">Nunca envie sua senha por e-mail. A equipe do Chama não pede senha, código de verificação nem dados bancários.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer id="site-footer">
+      <div class="footer-brand">
+        <img src="icone.png" alt="" class="footer-icon">
+        <div>
+          <strong>Chama</strong>
+          <span>Onde a chama acende.</span>
+        </div>
+      </div>
+      <nav class="footer-links" aria-label="Páginas institucionais">
+        <button type="button" data-info="sobre">Sobre o Chama</button>
+        <button type="button" data-info="planos">Planos</button>
+        <button type="button" data-info="ajuda">Ajuda / Perguntas Frequentes</button>
+        <button type="button" data-info="contato">Contato</button>
+        <button type="button" data-info="termos">Termos de Uso</button>
+        <button type="button" data-info="privacidade">Política de Privacidade</button>
+        <button type="button" data-info="regras">Regras da Comunidade</button>
+        <button type="button" data-info="seguranca">Dicas de Segurança</button>
+      </nav>
+      <p class="footer-legal">
+        <span class="badge-18" aria-label="Somente para maiores de 18 anos">18+</span>
+        Somente para maiores de 18 anos.
+      </p>
+      <p class="footer-legal">© <span id="footer-year">2026</span> Chama. Todos os direitos reservados.</p>
+    </footer>
+
+    <nav id="bottomnav" class="hidden">
+      <button data-nav="deck" class="nav-btn active" type="button"><span>🔥</span>Descobrir</button>
+      <button data-nav="search" class="nav-btn" type="button"><span>🔍</span>Buscar</button>
+      <button data-nav="matches" class="nav-btn" type="button"><span>💬</span>Matches<span id="matches-badge" class="nav-badge matches-badge hidden"></span></button>
+      <button data-nav="plans" class="nav-btn" type="button"><span>👑</span>Planos</button>
+      <button data-nav="me" class="nav-btn" type="button"><span>👤</span>Perfil</button>
+      <button data-nav="admin" id="nav-admin" class="nav-btn nav-admin-btn hidden" type="button"><span>🛡</span>Moderação</button>
+    </nav>
+
+    <div id="modal-match" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-box match-box">
+        <h2 class="match-title">Deu match! 🔥</h2>
+        <p id="match-text" class="muted"></p>
+        <div class="match-photos">
+          <img id="match-my-photo" class="avatar big-avatar" alt="">
+          <img id="match-their-photo" class="avatar big-avatar" alt="">
+        </div>
+        <button id="btn-match-chat" class="btn-primary" type="button">Conversar agora</button>
+        <button id="btn-match-continue" class="link-btn" type="button">Continuar deslizando</button>
+      </div>
+    </div>
+
+    <div id="modal-filters" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-box">
+        <h3>Filtros</h3>
+        <label>Idade mínima
+          <input id="f-age-min" type="number" min="18" max="99" value="18">
+        </label>
+        <label>Idade máxima
+          <input id="f-age-max" type="number" min="18" max="99" value="99">
+        </label>
+        <label>Mostrar
+          <select id="f-gender">
+            <option value="">Conforme meu perfil</option>
+            <option value="mulher">Mulheres</option>
+            <option value="homem">Homens</option>
+            <option value="outro">Outras pessoas</option>
+            <option value="todos">Todo mundo</option>
+          </select>
+        </label>
+        <label>Cidade (deixe vazio pra todas)
+          <input id="f-city" type="text" placeholder="Ex.: São Paulo">
+        </label>
+        <button id="btn-filters-apply" class="btn-primary" type="button">Aplicar</button>
+        <button id="btn-filters-close" class="link-btn" type="button">Fechar</button>
+      </div>
+    </div>
+
+    <div id="modal-report" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-box">
+        <h3 id="report-title">Denunciar</h3>
+        <label>Motivo
+          <select id="report-reason">
+            <option value="perfil_falso">Perfil falso</option>
+            <option value="assedio">Assédio ou ofensa</option>
+            <option value="spam_golpe">Spam ou golpe</option>
+            <option value="conteudo_inadequado">Conteúdo inadequado</option>
+            <option value="menor_de_idade">Parece menor de idade</option>
+            <option value="outro">Outro</option>
+          </select>
+        </label>
+        <label>Detalhes (opcional)
+          <textarea id="report-details" maxlength="1000" rows="3"></textarea>
+        </label>
+        <button id="btn-report-send" class="btn-primary" type="button">Enviar denúncia</button>
+        <button id="btn-block-send" class="btn-danger" type="button">Bloquear esta pessoa</button>
+        <button id="btn-report-close" class="link-btn" type="button">Cancelar</button>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden" role="status"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="e83ea24b-e1fc-4e1d-a210-656cb6dca957" data-app-host="app.netlify.com" data-account-tier="free"></script>
